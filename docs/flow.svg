@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672 222" width="672" height="222" role="img" aria-labelledby="t">
+  <title id="t">mediawiki-mcp request, rate-limit, and SQLite FTS5 cache flow</title>
+  <style>
+  :root {
+    --bg: #eeeae1; --surface: #f7f4ee; --surface-2: #e4dfd3;
+    --border: #cfcabd; --border-hi: #9e988a;
+    --fg: #302f2b; --fg-strong: #171715; --fg-dim: #615e57;
+    --accent: #a84222; --del-bg: #f4dfd6;
+    --add: #2d5e4c; --add-bg: #dcebe2;
+    --sea: #3f5a76; --hunk-bg: #e3e6ea;
+    --mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+    --chart: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141312; --surface: #1b1a18; --surface-2: #23211e;
+      --border: #302d29; --border-hi: #4a453f;
+      --fg: #cbc6bc; --fg-strong: #f0ebe1; --fg-dim: #948e85;
+      --accent: #f68c50; --del-bg: #2d1d17;
+      --add: #5fb892; --add-bg: #182922;
+      --sea: #6c90b5; --hunk-bg: #1a222c;
+    }
+  }
+  .surface { fill: var(--surface); stroke: var(--border); }
+  .surface-hi { fill: var(--surface); stroke: var(--border-hi); }
+  .surface-2 { fill: var(--surface-2); stroke: var(--border); }
+  .surface-2-hi { fill: var(--surface-2); stroke: var(--border-hi); }
+  .box-add { fill: var(--add-bg); stroke: var(--add); stroke-width: 1.2; }
+  .box-sea { fill: var(--hunk-bg); stroke: var(--sea); stroke-width: 1.2; }
+  .box-acc { fill: var(--del-bg); stroke: var(--accent); stroke-width: 1.2; }
+  .grid { stroke: var(--border); stroke-width: 1; }
+  .grid-dash { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; }
+  .edge { stroke: var(--border-hi); stroke-width: 1.3; fill: none; }
+  .edge-acc { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+  .edge-add { stroke: var(--add); stroke-width: 1.4; fill: none; }
+  .edge-sea { stroke: var(--sea); stroke-width: 1.3; fill: none; stroke-dasharray: 4 3; }
+  .t-strong { fill: var(--fg-strong); }
+  .t-fg { fill: var(--fg); }
+  .t-dim { fill: var(--fg-dim); }
+  .t-acc { fill: var(--accent); }
+  .t-add { fill: var(--add); }
+  .t-sea { fill: var(--sea); }
+  .mono { font-family: var(--mono); }
+  .chart { font-family: var(--chart); }
+  .arr { fill: var(--border-hi); }
+  .arr-acc { fill: var(--accent); }
+  .arr-add { fill: var(--add); }
+  .arr-sea { fill: var(--sea); }
+</style>
+  <defs>
+    <marker id="ma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="arr" d="M1,1 L7,4 L1,7 Z"/>
+    </marker>
+    <marker id="ma-add" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="arr-add" d="M1,1 L7,4 L1,7 Z"/>
+    </marker>
+    <marker id="ma-acc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="arr-acc" d="M1,1 L7,4 L1,7 Z"/>
+    </marker>
+  </defs>
+  <rect class="surface" x="0.5" y="0.5" width="671" height="221" rx="4"/>
+  <rect class="surface-2-hi" x="18" y="84" width="110" height="52" rx="3"/>
+  <text class="mono t-strong" x="73" y="106" text-anchor="middle" font-size="11" font-weight="600">AI Client</text>
+  <text class="mono t-dim" x="73" y="121" text-anchor="middle" font-size="8.5">stdio JSON-RPC</text>
+  <line class="edge" x1="128" y1="110" x2="176" y2="110" marker-end="url(#ma)"/>
+  <text class="mono t-dim" x="152" y="103" text-anchor="middle" font-size="7.8">tool call</text>
+  <rect class="surface-hi" x="180" y="20" width="320" height="182" rx="4" stroke-dasharray="5 3"/>
+  <text class="mono t-dim" x="194" y="37" font-size="8.8" letter-spacing="0.06em">mediawiki-mcp (server.py)</text>
+  <rect class="box-add" x="196" y="54" width="136" height="56" rx="3"/>
+  <text class="mono t-add" x="264" y="74" text-anchor="middle" font-size="10.5" font-weight="600">SQLite + FTS5</text>
+  <text class="mono t-fg" x="264" y="89" text-anchor="middle" font-size="8.2">wiki_cache.db</text>
+  <text class="mono t-dim" x="264" y="101" text-anchor="middle" font-size="8">TTL 168h · bm25()</text>
+  <path class="edge-add" d="M264,110 L264,158 L73,158 L73,138" marker-end="url(#ma-add)"/>
+  <text class="mono t-add" x="170" y="172" text-anchor="middle" font-size="8.2" font-weight="600">HIT → return Markdown</text>
+  <line class="edge-acc" x1="332" y1="82" x2="364" y2="82" marker-end="url(#ma-acc)"/>
+  <text class="mono t-acc" x="348" y="75" text-anchor="middle" font-size="7.8">MISS</text>
+  <rect class="box-acc" x="368" y="54" width="116" height="56" rx="3"/>
+  <text class="mono t-acc" x="426" y="74" text-anchor="middle" font-size="10" font-weight="600">Rate Limiter</text>
+  <text class="mono t-fg" x="426" y="89" text-anchor="middle" font-size="8.2">asyncio.Lock</text>
+  <text class="mono t-dim" x="426" y="101" text-anchor="middle" font-size="8">≥ 1.05 s gap</text>
+  <rect class="box-sea" x="340" y="136" width="144" height="50" rx="3"/>
+  <text class="mono t-sea" x="412" y="156" text-anchor="middle" font-size="9.5" font-weight="600">HTML → Markdown</text>
+  <text class="mono t-fg" x="412" y="170" text-anchor="middle" font-size="8">BeautifulSoup · tables</text>
+  <path class="edge-add" d="M340,161 L306,161 L306,112" marker-end="url(#ma-add)"/>
+  <text class="mono t-dim" x="322" y="154" text-anchor="middle" font-size="7.5">save</text>
+  <rect class="surface-2-hi" x="538" y="84" width="116" height="52" rx="3"/>
+  <text class="mono t-strong" x="596" y="106" text-anchor="middle" font-size="10.5" font-weight="600">MediaWiki</text>
+  <text class="mono t-dim" x="596" y="121" text-anchor="middle" font-size="8.5">/w/api.php</text>
+  <path class="edge-acc" d="M484,82 L522,82 L522,110 L536,110" marker-end="url(#ma-acc)"/>
+  <text class="mono t-dim" x="519" y="74" text-anchor="middle" font-size="7.6">User-Agent</text>
+  <path class="edge" d="M596,136 L596,161 L486,161" marker-end="url(#ma)"/>
+  <text class="mono t-dim" x="542" y="154" text-anchor="middle" font-size="7.8">HTML JSON</text>
+</svg>
