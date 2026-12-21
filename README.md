@@ -55,4 +55,4 @@ claude mcp add -s user mediawiki \
 
 ---
 
-*By [Kostya Sartinin](https://sartin.in) · [All projects](https://sartin.in/projects/) · Canonical mirror on [git.sartin.in](https://git.sartin.in/mediawiki-mcp/about/)*
+*By [Kostya Sartinin](https://sartin.in) · [All projects](https://sartin.in/projects/)*
