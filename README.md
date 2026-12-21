@@ -52,7 +52,3 @@ claude mcp add -s user mediawiki \
 | `MEDIAWIKI_MIN_INTERVAL_SEC` | `1.05` | Minimum seconds between upstream API requests |
 | `MEDIAWIKI_CACHE_TTL_HOURS` | `168` *(7 days)* | Hours before cached pages refresh (`0` = never expire) |
 | `MEDIAWIKI_CACHE_DIR` | `./cache` | Directory for `wiki_cache.db` |
-
----
-
-*By [Kostya Sartinin](https://sartin.in) · [All projects](https://sartin.in/projects/)*
